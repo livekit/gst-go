@@ -188,9 +188,9 @@ func goGDestroyNotifyFunc(ptr C.gpointer) {
 
 //export goGDestroyNotifyFuncNoRun
 func goGDestroyNotifyFuncNoRun(ptr C.gpointer) {
-	gopointer.Unref(unsafe.Pointer(ptr))
-
+	// Unref frees ptr, and a concurrent AddProbe can be handed the same address
 	padprobesProfile.Remove(unsafe.Pointer(ptr)) // no-op if it wasn't a pad probe
+	gopointer.Unref(unsafe.Pointer(ptr))
 }
 
 //export goCapsMapFunc
